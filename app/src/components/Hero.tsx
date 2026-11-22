@@ -18,7 +18,7 @@ function Geometry() {
       className="pointer-events-none absolute left-1/2 top-1/2 h-[min(120vw,900px)] w-[min(120vw,900px)] -translate-x-1/2 -translate-y-1/2"
       fill="none"
     >
-      <g className="spin-slow" stroke="rgba(0,0,0,0.07)">
+      <g className="spin-slow" stroke="var(--geo)">
         <circle cx="400" cy="400" r="380" />
         <circle cx="400" cy="400" r="300" strokeDasharray="2 8" stroke="rgba(111,154,182,0.45)" />
         <circle cx="400" cy="400" r="220" />
@@ -30,13 +30,13 @@ function Geometry() {
               cx={400 + 300 * Math.cos(r)}
               cy={400 + 300 * Math.sin(r)}
               r="4"
-              fill={a % 120 === 0 ? 'var(--mist-deep)' : 'rgba(0,0,0,0.18)'}
+              fill={a % 120 === 0 ? 'var(--mist-deep)' : 'var(--geo-dot)'}
               stroke="none"
             />
           )
         })}
       </g>
-      <g className="spin-slow-rev" stroke="rgba(0,0,0,0.06)">
+      <g className="spin-slow-rev" stroke="var(--geo-soft)">
         <polygon points="400,60 694,230 694,570 400,740 106,570 106,230" />
         <polygon points="400,150 616,275 616,525 400,650 184,525 184,275" strokeDasharray="3 7" />
       </g>
@@ -63,14 +63,14 @@ export default function Hero() {
       <motion.div
         aria-hidden="true"
         className="absolute -left-24 top-[18%] h-72 w-72 rounded-full"
-        style={{ background: 'radial-gradient(circle at 30% 30%, rgba(0,0,0,0.07), rgba(0,0,0,0) 70%)' }}
+        style={{ background: 'radial-gradient(circle at 30% 30%, var(--geo-blob), transparent 70%)' }}
         animate={{ y: [0, -24, 0], x: [0, 12, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
       />
       <motion.div
         aria-hidden="true"
         className="absolute -right-28 bottom-[6%] h-[26rem] w-[26rem] rounded-full blur-2xl"
-        style={{ background: 'radial-gradient(circle at 50% 50%, rgba(168,197,216,0.42), rgba(168,197,216,0) 70%)' }}
+        style={{ background: 'radial-gradient(circle at 50% 50%, var(--mist-strong), transparent 70%)' }}
         animate={{ y: [0, 22, 0], x: [0, -18, 0], scale: [1, 1.06, 1] }}
         transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
       />

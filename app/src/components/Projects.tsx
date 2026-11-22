@@ -18,7 +18,7 @@ export default function Projects() {
         {projects.length === 0 ? (
           <Reveal>
             <div className="glass mx-auto flex max-w-3xl flex-col items-center px-8 py-14 text-center md:py-20" style={{ borderRadius: 32 }}>
-              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-black/10 bg-white/80">
+              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-[color:var(--line-strong)] bg-[color:var(--surface)]">
                 <Layers size={24} strokeWidth={1.5} aria-hidden="true" />
               </span>
               <h3 className="mt-6 text-2xl font-semibold tracking-tight">Projects are being curated</h3>

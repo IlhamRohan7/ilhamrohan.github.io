@@ -2,7 +2,7 @@ import { links, profile } from '../data/profile'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-black/5 px-6 py-12">
+    <footer className="border-t border-[color:var(--line)] px-6 py-12">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="font-semibold tracking-tight">{profile.name}</p>

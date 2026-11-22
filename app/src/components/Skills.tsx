@@ -36,11 +36,11 @@ export default function Skills() {
                     <Reveal key={s.name} delay={i * 0.08}>
                       <div className="glass glass-lift flex h-full flex-col p-6" style={{ borderRadius: 24 }}>
                         <div className="flex items-center justify-between">
-                          <span className="grid h-12 w-12 place-items-center rounded-2xl border border-black/10 bg-white/80">
+                          <span className="grid h-12 w-12 place-items-center rounded-2xl border border-[color:var(--line-strong)] bg-[color:var(--surface)]">
                             <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
                           </span>
                           {s.level && (
-                            <span className="rounded-full bg-[#1d1d1f] px-3 py-1 text-xs font-medium text-white">{s.level}</span>
+                            <span className="rounded-full bg-[color:var(--solid)] px-3 py-1 text-xs font-medium text-[color:var(--on-solid)]">{s.level}</span>
                           )}
                         </div>
                         <h4 className="mt-6 text-xl font-semibold tracking-tight">{s.name}</h4>

@@ -16,7 +16,7 @@ export default function Contact() {
         <div className="grid gap-4 md:grid-cols-2">
           <Reveal>
             <a href={`mailto:${profile.email}`} className="glass glass-lift flex h-full items-center gap-5 p-7 no-underline" style={{ borderRadius: 26 }}>
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#1d1d1f] text-white">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[color:var(--solid)] text-[color:var(--on-solid)]">
                 <Mail size={20} aria-hidden="true" />
               </span>
               <span className="min-w-0">
@@ -29,7 +29,7 @@ export default function Contact() {
           {profile.phone && (
             <Reveal delay={0.08}>
               <a href={phoneHref} className="glass glass-lift flex h-full items-center gap-5 p-7 no-underline" style={{ borderRadius: 26 }}>
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#1d1d1f] text-white">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[color:var(--solid)] text-[color:var(--on-solid)]">
                   <Phone size={20} aria-hidden="true" />
                 </span>
                 <span>

@@ -37,9 +37,10 @@ export default function ResearchInterests() {
                       <span className="mt-2 block text-[color:var(--ink-2)]">{p.summary}</span>
                     </span>
                     <motion.span
-                      animate={{ rotate: open ? 45 : 0, backgroundColor: open ? 'rgba(168,197,216,0.45)' : 'rgba(255,255,255,0.7)' }}
+                      animate={{ rotate: open ? 45 : 0 }}
+                      style={{ background: open ? 'var(--mist-strong)' : 'var(--surface)', transition: 'background 0.4s ease' }}
                       transition={{ duration: 0.4, ease }}
-                      className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-black/10"
+                      className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[color:var(--line-strong)]"
                       aria-hidden="true"
                     >
                       <Plus size={18} />

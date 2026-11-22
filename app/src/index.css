@@ -19,6 +19,78 @@
   --mist: #a8c5d8;
   --mist-deep: #6f9ab6;
   --mist-soft: rgba(168, 197, 216, 0.28);
+  --mist-strong: rgba(168, 197, 216, 0.45);
+
+  /* surfaces & lines */
+  --line-strong: rgba(0, 0, 0, 0.1);
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-hover: #ffffff;
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  --nav-bg: rgba(255, 255, 255, 0.72);
+  --solid: #1d1d1f; /* dark pills, primary button */
+  --on-solid: #ffffff;
+  --muted-dot: rgba(0, 0, 0, 0.25);
+  --watermark: rgba(0, 0, 0, 0.045);
+  --panel: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(0, 0, 0, 0.03));
+
+  /* drawing strokes (hero geometry, research diagram) */
+  --geo: rgba(0, 0, 0, 0.07);
+  --geo-soft: rgba(0, 0, 0, 0.06);
+  --geo-dot: rgba(0, 0, 0, 0.18);
+  --geo-line: rgba(0, 0, 0, 0.25);
+  --geo-blob: rgba(0, 0, 0, 0.07);
+  --grid-dot: rgba(0, 0, 0, 0.09);
+  --diagram-human: #000000;
+  --diagram-core: rgba(255, 255, 255, 0.7);
+  --name-fade: #7d9bb1;
+  color-scheme: light;
+}
+
+/* ───────── Night mode ───────── */
+:root[data-theme='dark'] {
+  --bg: #0b0b0d;
+  --bg-soft: #121215;
+  --ink: #f5f5f7;
+  --ink-2: #c7c7cc;
+  --ink-3: #9a9aa1;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --glass: rgba(30, 30, 34, 0.55);
+  --glass-strong: rgba(30, 30, 34, 0.9);
+  --glass-edge: rgba(255, 255, 255, 0.07);
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.12);
+  --nav-bg: rgba(11, 11, 13, 0.7);
+  --solid: #f5f5f7;
+  --on-solid: #111113;
+  --muted-dot: rgba(255, 255, 255, 0.3);
+  --watermark: rgba(255, 255, 255, 0.04);
+  --panel: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(143, 181, 207, 0.05));
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 30px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.5), 0 18px 48px rgba(0, 0, 0, 0.55);
+
+  --mist: #b9d3e4;
+  --mist-deep: #8fb5cf;
+  --mist-soft: rgba(143, 181, 207, 0.16);
+  --mist-strong: rgba(143, 181, 207, 0.32);
+
+  --geo: rgba(255, 255, 255, 0.08);
+  --geo-soft: rgba(255, 255, 255, 0.06);
+  --geo-dot: rgba(255, 255, 255, 0.28);
+  --geo-line: rgba(255, 255, 255, 0.3);
+  --geo-blob: rgba(143, 181, 207, 0.08);
+  --grid-dot: rgba(255, 255, 255, 0.07);
+  --diagram-human: #ffffff;
+  --diagram-core: rgba(30, 30, 34, 0.85);
+  --name-fade: #8fb5cf;
+  color-scheme: dark;
+}
+
+/* night/day switch: circular reveal from the toggle button (browsers with View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 html {
@@ -40,7 +112,7 @@ body {
   overflow-x: hidden;
 }
 ::selection {
-  background: rgba(168, 197, 216, 0.5);
+  background: var(--mist-strong);
 }
 :focus-visible {
   outline: 2px solid var(--ink);
@@ -52,7 +124,7 @@ body {
   background: var(--glass);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--glass-edge);
   outline: 1px solid var(--line);
   outline-offset: -1px;
   box-shadow: var(--shadow);
@@ -79,7 +151,7 @@ body {
 .glass-lift:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
-  outline-color: rgba(111, 154, 182, 0.35);
+  outline-color: color-mix(in srgb, var(--mist-deep) 40%, transparent);
 }
 .glass-lift:hover::before {
   opacity: 1;
@@ -119,7 +191,7 @@ body {
   border-radius: 999px;
   font-size: 0.85rem;
   color: var(--ink-2);
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--surface);
   border: 1px solid var(--line);
 }
 
@@ -138,8 +210,8 @@ body {
   transform: translateY(-2px);
 }
 .btn-primary {
-  background: var(--ink);
-  color: #fff;
+  background: var(--solid);
+  color: var(--on-solid);
 }
 .btn-primary {
   position: relative;
@@ -161,14 +233,14 @@ body {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 .btn-ghost:hover {
-  background: #fff;
+  background: var(--surface-hover);
 }
 
 .hero-name {
@@ -179,7 +251,7 @@ body {
 }
 .hero-letter {
   display: inline-block;
-  background: linear-gradient(180deg, #1d1d1f 35%, #7d9bb1 135%);
+  background: linear-gradient(180deg, var(--ink) 35%, var(--name-fade) 135%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -201,7 +273,7 @@ body {
   width: 22px;
   height: 36px;
   border-radius: 999px;
-  border: 1.5px solid rgba(0, 0, 0, 0.18);
+  border: 1.5px solid var(--geo-dot);
   display: grid;
   justify-items: center;
   padding-top: 6px;
@@ -228,7 +300,7 @@ body {
 }
 
 .dot-grid {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
   background-size: 28px 28px;
   -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
   mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);

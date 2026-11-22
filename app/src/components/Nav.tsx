@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { navItems, profile } from '../data/profile'
 import { useActiveSection } from '../hooks/useActiveSection'
+import ThemeToggle from './ThemeToggle'
 
 const ids = navItems.map((n) => n.id)
 
@@ -28,10 +29,10 @@ export default function Nav() {
     <header
       className="fixed inset-x-0 top-0 z-50 transition-all duration-500"
       style={{
-        background: scrolled || open ? 'rgba(255,255,255,0.72)' : 'transparent',
+        background: scrolled || open ? 'var(--nav-bg)' : 'transparent',
         WebkitBackdropFilter: scrolled || open ? 'blur(22px) saturate(180%)' : 'none',
         backdropFilter: scrolled || open ? 'blur(22px) saturate(180%)' : 'none',
-        borderBottom: scrolled || open ? '1px solid rgba(0,0,0,0.07)' : '1px solid transparent',
+        borderBottom: scrolled || open ? '1px solid var(--line)' : '1px solid transparent',
       }}
     >
       <nav aria-label="Primary" className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
@@ -62,6 +63,10 @@ export default function Nav() {
           ))}
         </ul>
 
+        <div className="flex items-center gap-1">
+        <div className="lg:ml-3">
+          <ThemeToggle />
+        </div>
         <button
           className="grid h-10 w-10 place-items-center rounded-full lg:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
@@ -71,6 +76,7 @@ export default function Nav() {
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -89,7 +95,7 @@ export default function Nav() {
                   <a
                     href={`#${n.id}`}
                     onClick={() => setOpen(false)}
-                    className="block border-t border-black/5 py-3 text-lg font-medium"
+                    className="block border-t border-[color:var(--line)] py-3 text-lg font-medium"
                   >
                     {n.label}
                   </a>

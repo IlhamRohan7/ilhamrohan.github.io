@@ -10,7 +10,7 @@ export default function Education() {
           <div className="glass relative overflow-hidden" style={{ borderRadius: 36 }}>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -right-4 -top-10 select-none text-[clamp(8rem,28vw,20rem)] font-semibold leading-none tracking-tighter text-black/[0.045]"
+              className="pointer-events-none absolute -right-4 -top-10 select-none text-[clamp(8rem,28vw,20rem)] font-semibold leading-none tracking-tighter text-[color:var(--watermark)]"
             >
               {e.graduation}
             </span>
@@ -18,7 +18,7 @@ export default function Education() {
               <div className="flex md:flex-col md:items-start md:gap-1">
                 <div className="flex flex-col items-center gap-2 md:items-start">
                   <span className="dot-mist h-3 w-3 rounded-full ring-8 ring-[rgba(168,197,216,0.3)]" />
-                  <span className="hidden h-24 w-px bg-gradient-to-b from-black/30 to-transparent md:block" />
+                  <span className="hidden h-24 w-px bg-gradient-to-b from-[color:var(--line-strong)] to-transparent md:block" />
                 </div>
               </div>
               <div>
@@ -27,7 +27,7 @@ export default function Education() {
                 <p className="mt-4 text-xl text-[color:var(--ink-2)]">{e.institution}</p>
                 <p className="text-[color:var(--ink-3)]">{e.location}</p>
                 {e.currentStage && (
-                  <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 px-3.5 py-1.5 text-sm font-medium">
+                  <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-[color:var(--line-strong)] bg-[color:var(--surface)] px-3.5 py-1.5 text-sm font-medium">
                     <span className="dot-mist h-2 w-2 rounded-full" aria-hidden="true" />
                     Currently in {e.currentStage}
                   </p>
@@ -54,7 +54,7 @@ export default function Education() {
               </div>
               <div className="flex items-center gap-3 md:flex-col md:items-end md:gap-1">
                 <span className="text-3xl font-semibold tracking-tight">{p.year}</span>
-                <span className="rounded-full border border-black/10 bg-white/80 px-3 py-1 text-sm font-medium">{p.result}</span>
+                <span className="rounded-full border border-[color:var(--line-strong)] bg-[color:var(--surface)] px-3 py-1 text-sm font-medium">{p.result}</span>
               </div>
             </div>
           </Reveal>
