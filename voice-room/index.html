@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Room</title>
+<style>
+:root{--a:#f2a93b}*{box-sizing:border-box}
+body{margin:0;background:#0e0c09;color:#f4ecdf;font:16px system-ui,sans-serif;max-width:600px;margin:auto;padding:20px 16px 90px}
+h1{color:var(--a);font-size:36px;margin:8vh 0 16px}
+input,button{font:inherit;height:46px;border-radius:12px;border:1px solid #2e271c;padding:0 14px}
+input{width:100%;background:#1a1610;color:inherit;margin:6px 0}
+button{background:var(--a);color:#1a1206;font-weight:600;border:0;cursor:pointer}
+.h{display:none}#s{color:#a99b85;font-size:14px}
+#L{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;padding:0;list-style:none}
+#L li{background:#1a1610;border-radius:14px;padding:12px 4px;text-align:center;overflow:hidden;white-space:nowrap}
+#L i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 6px;border-radius:50%;background:#3a2d17;color:var(--a);font:700 24px sans-serif}
+.t i{box-shadow:0 0 0 4px var(--a)}
+#C{background:#1a1610;border-radius:14px;padding:10px;height:220px;overflow-y:auto;overflow-wrap:anywhere}
+#C b{color:var(--a)}form{display:flex;gap:8px}
+.bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;justify-content:center;padding:12px;background:#0e0c09}
+#x{background:#e5533d;color:#fff}.off{background:#e5533d!important;color:#fff}
+</style></head><body>
+<div id="J"><h1>Voice Room</h1>
+<form id="F" style="display:block"><input id="n" maxlength="20" placeholder="Your name"><input id="r" maxlength="24" placeholder="Room code (e.g. sust-ipe)"><button style="width:100%;margin-top:10px">Join</button></form>
+<p id="s">First to join becomes host. Friends enter the same code.</p></div>
+<div id="V" class="h"><h2 id="T"></h2><ul id="L"></ul><div id="C"></div>
+<form id="M"><input id="m" maxlength="300" placeholder="Message"><button>Send</button></form>
+<div class="bar"><button id="u">Mic on</button><button id="k">Copy link</button><button id="x">Leave</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),clean=s=>s.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');
+console.assert(clean(' My Room! ')==='myroom');
+// shortcut: full mesh, host relays chat; ok for ~6 people, needs an SFU for bigger rooms
+let P,S,A,H,host=0,on=0,name='',room='';
+const G=new Map(),M=new Map();
+const st=t=>$('s').textContent=t;
+
+function add(id,nm){let m=M.get(id);if(m)return m;const li=document.createElement('li'),i=document.createElement('i');
+ i.textContent=(nm||'?')[0];li.append(i,nm||'?');$('L').append(li);M.set(id,m={li});return m}
+function del(id){const m=M.get(id);if(!m)return;clearInterval(m.t);m.a?.remove();m.c?.close();m.li.remove();M.delete(id)}
+function meter(m,s){const an=A.createAnalyser(),b=new Uint8Array(512);an.fftSize=512;A.createMediaStreamSource(s).connect(an);
+ m.t=setInterval(()=>{an.getByteTimeDomainData(b);let q=0;for(const v of b)q+=((v-128)/128)**2;m.li.classList.toggle('t',Math.sqrt(q/512)>.04)},150)}
+function call(c,nm){const m=add(c.peer,nm);m.c=c;
+ c.on('stream',s=>{if(m.a)return;m.a=new Audio();m.a.srcObject=s;m.a.play().catch(()=>{});document.body.append(m.a);meter(m,s)});
+ c.on('close',()=>del(c.peer));c.on('error',()=>del(c.peer))}
+const ans=c=>{c.answer(S);call(c,c.metadata?.name)};
+function show(d){const e=document.createElement('div'),b=document.createElement('b');b.textContent=d.name+': ';e.append(b,String(d.text));$('C').append(e);$('C').scrollTop=1e9}
+function relay(d,from){show(d);for(const c of G.values())if(c.peer!==from&&c.open)c.send(d)}
+function guest(c){
+ c.on('open',()=>{c.send({t:'p',l:[{id:P.id,name},...[...G.values()].map(g=>({id:g.peer,name:g.metadata?.name}))]});G.set(c.peer,c)});
+ c.on('data',d=>d?.t==='c'&&relay({t:'c',name:String(d.name).slice(0,20),text:String(d.text).slice(0,300)},c.peer));
+ c.on('close',()=>{G.delete(c.peer);del(c.peer);for(const g of G.values())g.open&&g.send({t:'l',id:c.peer})})}
+function data(d){if(d?.t==='p')for(const p of d.l)call(P.call(p.id,S,{metadata:{name}}),p.name);
+ else if(d?.t==='c')show(d);else if(d?.t==='l')del(d.id)}
+function fail(e){if(e.type==='peer-unavailable')return;leave();st('Error: '+e.type+'. Try again.')}
+function enter(){on=1;$('J').classList.add('h');$('V').classList.remove('h');$('T').textContent='Room: '+room+(host?' (host)':'');meter(add('me',name+' (you)'),S);history.replaceState(0,'','#'+room)}
+function start(){const id='vroom-'+room;P=new Peer(id);
+ P.on('open',()=>{host=1;enter()});P.on('connection',guest);P.on('call',ans);
+ P.on('error',e=>{if(e.type!=='unavailable-id')return fail(e);P.destroy();P=new Peer();P.on('call',ans);P.on('error',fail);
+  P.on('open',()=>{enter();H=P.connect(id,{metadata:{name}});H.on('data',data);H.on('close',()=>{if(on){leave();st('Host left. Room closed.')}})})})}
+function leave(){on=0;P?.destroy();S?.getTracks().forEach(t=>t.stop());for(const id of[...M.keys()])del(id);G.clear();H=null;host=0;A?.close();
+ $('C').textContent='';$('u').className='';$('u').textContent='Mic on';$('V').classList.add('h');$('J').classList.remove('h')}
+
+$('F').onsubmit=async e=>{e.preventDefault();name=$('n').value.trim();room=clean($('r').value);
+ if(!name||!room)return st('Enter name and room code (letters, numbers, -).');
+ if(!window.Peer)return st('Check internet, library did not load.');
+ try{S=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch{return st('Allow the microphone. Open from an https:// link.')}
+ try{localStorage.n=name}catch{}A=new AudioContext();st('Connecting...');start()};
+$('M').onsubmit=e=>{e.preventDefault();const text=$('m').value.trim();if(!text)return;const d={t:'c',name,text};
+ if(host)relay(d);else if(H?.open){H.send(d);show(d)}$('m').value=''};
+$('u').onclick=()=>{const t=S?.getAudioTracks()[0];if(!t)return;t.enabled=!t.enabled;$('u').className=t.enabled?'':'off';$('u').textContent=t.enabled?'Mic on':'Muted'};
+$('x').onclick=()=>{leave();st('You left the room.')};
+$('k').onclick=()=>navigator.clipboard.writeText(location.href.split('#')[0]+'#'+room).then(()=>$('k').textContent='Copied!',()=>$('k').textContent=room);
+try{$('n').value=localStorage.n||''}catch{}
+if(location.hash.length>1)$('r').value=clean(location.hash.slice(1));
+addEventListener('beforeunload',()=>P?.destroy());
+}
+</script></body></html>
