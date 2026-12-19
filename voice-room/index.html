@@ -52,12 +52,12 @@ function guest(c){
 function data(d){if(d?.t==='p')for(const p of d.l)call(P.call(p.id,S,{metadata:{name}}),p.name);
  else if(d?.t==='c')show(d);else if(d?.t==='l')del(d.id)}
 function fail(e){if(e.type==='peer-unavailable')return;leave();st('Error: '+e.type+'. Try again.')}
-function enter(){on=1;$('J').classList.add('h');$('V').classList.remove('h');$('T').textContent='Room: '+room+(host?' (host)':'');meter(add('me',name+' (you)'),S);history.replaceState(0,'','#'+room)}
+function enter(){on=1;window.Android?.call(true);$('J').classList.add('h');$('V').classList.remove('h');$('T').textContent='Room: '+room+(host?' (host)':'');meter(add('me',name+' (you)'),S);history.replaceState(0,'','#'+room)}
 function start(){const id='vroom-'+room;P=new Peer(id);
  P.on('open',()=>{host=1;enter()});P.on('connection',guest);P.on('call',ans);
  P.on('error',e=>{if(e.type!=='unavailable-id')return fail(e);P.destroy();P=new Peer();P.on('call',ans);P.on('error',fail);
   P.on('open',()=>{enter();H=P.connect(id,{metadata:{name}});H.on('data',data);H.on('close',()=>{if(on){leave();st('Host left. Room closed.')}})})})}
-function leave(){on=0;P?.destroy();S?.getTracks().forEach(t=>t.stop());for(const id of[...M.keys()])del(id);G.clear();H=null;host=0;A?.close();
+function leave(){on=0;window.Android?.call(false);P?.destroy();S?.getTracks().forEach(t=>t.stop());for(const id of[...M.keys()])del(id);G.clear();H=null;host=0;A?.close();
  $('C').textContent='';$('u').className='';$('u').textContent='Mic on';$('V').classList.add('h');$('J').classList.remove('h')}
 
 $('F').onsubmit=async e=>{e.preventDefault();name=$('n').value.trim();room=clean($('r').value);
